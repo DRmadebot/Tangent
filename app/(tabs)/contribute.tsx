@@ -4,8 +4,8 @@ import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from "react-na
 import logo from "../../assets/images/logoTangentForREADME.png";
 import { Colors } from "../../constants/theme";
 
-const GITHUB_REPO = "https://github.com/DRmadebot/Projects/tree/main/Tangent";
-const GITHUB_ISSUES = "https://github.com/DRmadebot/Projects/issues";
+const GITHUB_REPO = "https://github.com/DRmadebot/Tangent";
+const GITHUB_ISSUES = "https://github.com/DRmadebot/Tangent/issues";
 const FEEDBACK_EMAIL = "mailto:tangentAppFeedback@proton.me?subject=Tangent%20feedback";
 
 type LinkRowProps = {
