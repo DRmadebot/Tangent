@@ -1,28 +1,8 @@
 import type { Article } from "./types/article";
 
 export const fetchRandomArticle = async (): Promise<Article> => {
-  const response = await fetch(
-    "https://en.wikipedia.org/w/api.php?action=query&generator=random&grnnamespace=0&grnlimit=1&prop=extracts|pageimages|info&exintro=1&explaintext=1&inprop=url&pithumbsize=600&format=json&origin=*",
-    {
-      headers: {
-        "User-Agent": "Xikipedia/0.1",
-      },
-    }
-  );
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch article");
-  }
-
-  const data = await response.json();
-
-  return {
-    title: data.title,
-    summary: data.extract,
-    image: data.thumbnail?.source,
-    pageid: data.pageid,
-    url: data.content_urls?.desktop?.page,
-  };
+  const [article] = await fetchArticlesBatch(1);
+  return article;
 };
 
 

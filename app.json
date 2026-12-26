@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/logoTangent.png",
-    "scheme": "xikipedia",
+    "scheme": "tangent",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {

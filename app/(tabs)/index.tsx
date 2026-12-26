@@ -42,15 +42,13 @@ const HomeScreen = () => {
       try {
         pruneArticles();
 
-        const [initialArticles, initialBuffer] = await Promise.all([
-          getInitialFeed(20),
-          loadMore(20),
-        ]);
+        const initialArticles = await getInitialFeed(20);
+        setArticles(initialArticles);
+        setInitialLoading(false); // the fix: show the feed before fetching more
 
+        const initialBuffer = await loadMore(20);
         const initialIds = new Set(initialArticles.map((a) => a.pageid));
         const cleanBuffer = initialBuffer.filter((a) => !initialIds.has(a.pageid));
-
-        setArticles(initialArticles);
         setBuffer(cleanBuffer);
 
       } catch (error) {
